@@ -20,6 +20,9 @@
 # production
 /build
 
+# large master assets (keep compressed copies in public/)
+public/videos/*.source.mp4
+
 # misc
 .DS_Store
 *.pem

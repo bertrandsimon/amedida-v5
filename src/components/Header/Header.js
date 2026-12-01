@@ -37,28 +37,24 @@ export default function Header({ forceSticky = false }) {
       <div className="flex items-center justify-between py-2 sm:py-4">
         <Link
           href="/"
-          className="h-[50px] w-[110px] sm:h-[69px] sm:w-[148px] relative flex-shrink-0"
+          className="relative block h-[78px] w-[195px] sm:h-[112px] sm:w-[280px] flex-shrink-0"
           data-name="Amedia logo"
           aria-label="Aller à l'accueil"
         >
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{ overflow: "hidden" }}
-          >
-            <Image
-              src={
-                effectiveSticky
-                  ? theme === "light"
-                    ? "/images/amedida-logo-noir.png"
-                    : "/images/amedida-logo-blanc.png"
-                  : "/images/amedida-logo-blanc.png"
-              }
-              alt="AMEDIDA Logo"
-              className="object-contain"
-              width={148}
-              height={69}
-            />
-          </div>
+          <Image
+            src={
+              effectiveSticky
+                ? theme === "light"
+                  ? "/images/logo-black.png"
+                  : "/images/logo_AMEDIDA_blanc_transparent.png"
+                : "/images/logo_AMEDIDA_blanc_transparent.png"
+            }
+            alt="AMEDIDA Logo"
+            fill
+            className="object-contain object-left"
+            sizes="(max-width: 640px) 195px, 280px"
+            priority
+          />
         </Link>
 
         {/* Desktop Navigation */}

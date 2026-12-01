@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "@/components/Header/Header";
 import HeroTitle from "./HeroTitle";
 import SearchForm from "./SearchForm";
@@ -14,6 +14,24 @@ export default function HeroSection({ onSelection }) {
     // { type: "image", src: "/images/Rectangle 232.png" },
   ];
   const [currentIndex] = useState(0);
+  const [playVideo, setPlayVideo] = useState(false);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const saveData = window.matchMedia("(prefers-reduced-data: reduce)");
+
+    const sync = () => {
+      setPlayVideo(!reduceMotion.matches && !saveData.matches);
+    };
+
+    sync();
+    reduceMotion.addEventListener("change", sync);
+    saveData.addEventListener("change", sync);
+    return () => {
+      reduceMotion.removeEventListener("change", sync);
+      saveData.removeEventListener("change", sync);
+    };
+  }, []);
 
   // const nextSlide = () => {
   //   setCurrentIndex((prev) => (prev + 1) % slides.length);
@@ -32,15 +50,28 @@ export default function HeroSection({ onSelection }) {
       <div className="absolute inset-0 z-0 rounded-[10px] overflow-hidden">
         <div className="relative w-full h-full overflow-hidden pointer-events-none rounded-[10px]">
           {slides[currentIndex].type === "video" ? (
-            <video
-              key={slides[currentIndex].src}
-              src={slides[currentIndex].src}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-full w-full object-cover"
-            />
+            playVideo ? (
+              <video
+                key={slides[currentIndex].src}
+                src={slides[currentIndex].src}
+                poster="/images/hero-video-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <Image
+                src="/images/hero-video-poster.jpg"
+                alt=""
+                fill
+                priority
+                className="object-cover"
+                style={{ objectPosition: "center top" }}
+              />
+            )
           ) : (
             <Image
               key={slides[currentIndex].src}
