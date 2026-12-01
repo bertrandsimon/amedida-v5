@@ -19,6 +19,8 @@ const tagMap = {
   "sous les flocons": "Sous les flocons",
 };
 
+// conts
+
 export default function ThematicSection({ onSelectTag }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   // Responsive: 1 card on mobile, 2 on tablet, 3 on desktop
